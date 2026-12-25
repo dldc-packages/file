@@ -1,10 +1,4 @@
-// deno-lint-ignore-file no-explicit-any
-
-import type {
-  IWriteBlock,
-  IWriteBlockFixed,
-  IWriteBlockVariable,
-} from "./types.ts";
+import type { IWriteBlock, IWriteBlockFixed, IWriteBlockVariable } from "./types.ts";
 import { calcStringSize } from "./utils/strings.ts";
 
 const tmpbuf = new ArrayBuffer(8);
@@ -57,8 +51,10 @@ export function writeBufferFixed(size: number): IWriteBlockFixed<Uint8Array> {
   };
 }
 
-export const writeEncodedBoolean: IWriteBlockFixed<boolean> =
-  transformFixedWrite(writeUint8, (val) => Number(val));
+export const writeEncodedBoolean: IWriteBlockFixed<boolean> = transformFixedWrite(
+  writeUint8,
+  (val) => Number(val),
+);
 
 export const writeEncodedUint: IWriteBlockVariable<number> = {
   size: (val) => {
@@ -114,13 +110,11 @@ export const writeEncodedString: IWriteBlockVariable<string> = {
   },
 };
 
-export function writeArrayOf<T>(
-  itemBlock: IWriteBlock<T>,
-): IWriteBlock<Array<T>> {
-  return transformWrite(
-    seqWrite(writeUint16, writeMany(itemBlock)),
-    (arr): [number, Array<T>] => [arr.length, arr],
-  );
+export function writeArrayOf<T>(itemBlock: IWriteBlock<T>): IWriteBlock<Array<T>> {
+  return transformWrite(seqWrite(writeUint16, writeMany(itemBlock)), (arr): [number, Array<T>] => [
+    arr.length,
+    arr,
+  ]);
 }
 
 export function dynamicWrite<Value>(
@@ -132,10 +126,7 @@ export function dynamicWrite<Value>(
   };
 }
 
-export function resolveWriteSize<Value>(
-  block: IWriteBlock<Value>,
-  value: Value,
-): number {
+export function resolveWriteSize<Value>(block: IWriteBlock<Value>, value: Value): number {
   return typeof block.size === "number" ? block.size : block.size(value);
 }
 
@@ -199,9 +190,7 @@ export function seqWrite<V1, V2, V3, V4, V5>(
 export function seqWrite(
   ...items: Array<IWriteBlock<any>>
 ): IWriteBlockVariable<Array<any>>;
-export function seqWrite(
-  ...items: Array<IWriteBlock<any>>
-): IWriteBlockVariable<any> {
+export function seqWrite(...items: Array<IWriteBlock<any>>): IWriteBlockVariable<any> {
   return {
     size(val) {
       if (val.length !== items.length) {
@@ -227,9 +216,7 @@ export function seqWrite(
   };
 }
 
-export function writeMany<Value>(
-  block: IWriteBlock<Value>,
-): IWriteBlockVariable<Array<Value>> {
+export function writeMany<Value>(block: IWriteBlock<Value>): IWriteBlockVariable<Array<Value>> {
   return {
     size(vals) {
       let size = 0;

@@ -1,11 +1,5 @@
-// deno-lint-ignore-file no-explicit-any
-
 import type { BufferFacade } from "./bufferFacade.ts";
-import type {
-  IReadBlock,
-  IReadBlockFixed,
-  IReadBlockVariable,
-} from "./types.ts";
+import type { IReadBlock, IReadBlockFixed, IReadBlockVariable } from "./types.ts";
 
 const tmpbuf = new ArrayBuffer(8);
 const f64arr = new Float64Array(tmpbuf);
@@ -152,9 +146,7 @@ export function seqRead<V1, V2, V3, V4, V5>(
 export function seqRead(
   ...items: Array<IReadBlock<any>>
 ): IReadBlockVariable<Array<any>>;
-export function seqRead(
-  ...items: Array<IReadBlock<any>>
-): IReadBlockVariable<any> {
+export function seqRead(...items: Array<IReadBlock<any>>): IReadBlockVariable<any> {
   return {
     size(buf, pos) {
       let size = 0;
@@ -184,9 +176,7 @@ export function resolveReadSize(
   buffer: BufferFacade,
   offset: number,
 ): number {
-  return typeof block.size === "number"
-    ? block.size
-    : block.size(buffer, offset);
+  return typeof block.size === "number" ? block.size : block.size(buffer, offset);
 }
 
 export function dynamicRead<Value>(

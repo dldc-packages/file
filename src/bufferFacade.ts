@@ -30,9 +30,7 @@ export class BufferFacade {
 
   public write(content: Uint8Array | BufferFacade, offset = 0): this {
     this.validateSelectParams(offset, content.byteLength);
-    const rawContent = content instanceof Uint8Array
-      ? content
-      : content[UNSAFE_ACCESS]();
+    const rawContent = content instanceof Uint8Array ? content : content[UNSAFE_ACCESS]();
     this.buffer.set(rawContent, offset);
     return this;
   }
@@ -57,9 +55,7 @@ export class BufferFacade {
     }
     const end = start + length;
     if (end > this.byteLength) {
-      throw new Error(
-        `Out of range: end (${end}) > length (${this.byteLength})`,
-      );
+      throw new Error(`Out of range: end (${end}) > length (${this.byteLength})`);
     }
   }
 }
